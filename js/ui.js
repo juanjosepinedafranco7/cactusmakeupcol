@@ -145,9 +145,12 @@ function updateHeaderStats() {
 }
 
 /* re-render with a brief skeleton pass for a livelier transition on filter changes */
-function rerenderWithTransition() {
+function rerenderWithTransition(onComplete) {
   renderSkeleton();
   window.requestAnimationFrame(() => {
-    setTimeout(renderProductGrid, 160);
+    setTimeout(() => {
+      renderProductGrid();
+      if (typeof onComplete === "function") onComplete();
+    }, 160);
   });
 }

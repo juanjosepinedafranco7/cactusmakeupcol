@@ -1,3 +1,11 @@
+function scrollToFilteredProducts() {
+  const grid = document.getElementById("productGrid");
+  const header = document.querySelector("header.site");
+  if (!grid) return;
+  const top = grid.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 0) - 14;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
 function wireGenericWhatsAppLinks() {
   document.querySelectorAll('a[data-wa="generic"]').forEach((a) => {
     a.href = waLink(genericMessage());
@@ -12,7 +20,7 @@ function wireSearch() {
     searchTimer = setTimeout(() => {
       state.search = value.trim();
       state.page = 1;
-      rerenderWithTransition();
+      rerenderWithTransition(scrollToFilteredProducts);
     }, 280);
   });
 }
@@ -21,7 +29,7 @@ function wireBrandSelect() {
   document.getElementById("brandSelect").addEventListener("change", (e) => {
     state.brand = e.target.value;
     state.page = 1;
-    rerenderWithTransition();
+    rerenderWithTransition(scrollToFilteredProducts);
   });
 }
 
@@ -41,7 +49,7 @@ function wireCategoryChips() {
     setActiveCategoryChip(btn.dataset.cat);
     state.category = btn.dataset.cat;
     state.page = 1;
-    rerenderWithTransition();
+    rerenderWithTransition(scrollToFilteredProducts);
   });
 }
 
@@ -50,8 +58,7 @@ function wirePagination() {
     const btn = e.target.closest("button[data-page]");
     if (!btn || btn.disabled) return;
     state.page = parseInt(btn.dataset.page, 10);
-    rerenderWithTransition();
-    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+    rerenderWithTransition(scrollToFilteredProducts);
   });
 }
 
@@ -88,7 +95,7 @@ function wireFooterCategoryLinks() {
       state.category = a.dataset.cat;
       state.page = 1;
       setActiveCategoryChip(a.dataset.cat);
-      rerenderWithTransition();
+      rerenderWithTransition(scrollToFilteredProducts);
     });
   });
 }
