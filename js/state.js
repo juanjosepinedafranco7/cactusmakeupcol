@@ -8,8 +8,16 @@ const state = {
 };
 
 function priceValue(product) {
-  const raw = product.detal || product.unico || "0";
-  return parseInt(raw.replace(/[^\d]/g, ""), 10) || 0;
+  const raw = product.detal || (product.consultar ? "" : product.unico || "");
+  return raw ? parseInt(raw.replace(/[^\d]/g, ""), 10) || 0 : null;
+}
+
+function compareByPrice(a, b, direction) {
+  const aPrice = priceValue(a);
+  const bPrice = priceValue(b);
+  if (aPrice === null && bPrice !== null) return 1;
+  if (aPrice !== null && bPrice === null) return -1;
+  return ((aPrice || 0) - (bPrice || 0)) * direction;
 }
 
 function getFilteredProducts() {
@@ -26,10 +34,10 @@ function getFilteredProducts() {
 
   switch (state.sort) {
     case "price-asc":
-      list.sort((a, b) => priceValue(a) - priceValue(b));
+      list.sort((a, b) => compareByPrice(a, b, 1));
       break;
     case "price-desc":
-      list.sort((a, b) => priceValue(b) - priceValue(a));
+      list.sort((a, b) => compareByPrice(a, b, -1));
       break;
     case "name-asc":
       list.sort((a, b) => a.name.localeCompare(b.name));

@@ -9,6 +9,7 @@ const STORE_INFO = {
 };
 
 const CATEGORY_META = {
+  preventa:     { label: "Preventas",             icon: "drop",  color: "#B9975C" },
   accesorios:   { label: "Accesorios",          icon: "hair",  color: "#14110D" },
   facial:       { label: "Cuidado Facial",       icon: "drop",  color: "#B9975C" },
   rostro:       { label: "Rostro",               icon: "face",  color: "#14110D" },

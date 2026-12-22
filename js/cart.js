@@ -80,10 +80,15 @@ function renderCart() {
     </article>`;
   }).join("");
 
+  const unknownCount = cartItems.filter((item) => !priceNumber(productPrice(cartProduct(item)))).length;
   const total = cartItems.reduce((sum, item) => sum + priceNumber(productPrice(cartProduct(item))) * item.quantity, 0);
-  footer.innerHTML = `<div class="cart-summary"><span>${quantity} ${quantity === 1 ? "producto" : "productos"}</span><strong>Total estimado: ${formatCOP(total)}</strong></div>
+  const totalLabel = unknownCount ? (total ? "Total parcial" : "Total por confirmar") : "Total estimado";
+  const note = unknownCount
+    ? `${unknownCount} producto${unknownCount === 1 ? "" : "s"} requiere${unknownCount === 1 ? "" : "n"} confirmar precio. La tienda verifica disponibilidad por WhatsApp.`
+    : "El precio final y la disponibilidad se confirman por WhatsApp.";
+  footer.innerHTML = `<div class="cart-summary"><span>${quantity} ${quantity === 1 ? "producto" : "productos"}</span><strong>${totalLabel}: ${total ? formatCOP(total) : "Consultar"}</strong></div>
     <div class="cart-actions"><button class="cart-clear" id="cartClearBtn" type="button">Vaciar carrito</button><button class="btn btn-primary cart-send" id="cartSendBtn" type="button">Enviar pedido por WhatsApp</button></div>
-    <p class="cart-note">El precio final y la disponibilidad se confirman por WhatsApp.</p>`;
+    <p class="cart-note">${note}</p>`;
 }
 
 function openCart() {
@@ -109,12 +114,15 @@ function cartOrderMessage() {
     return `• ${product.name} (${product.brand}) x${item.quantity} — ${price} c/u${subtotal ? ` — ${formatCOP(subtotal)}` : ""}`;
   });
   const total = cartItems.reduce((sum, item) => sum + priceNumber(productPrice(cartProduct(item))) * item.quantity, 0);
+  const unknownCount = cartItems.filter((item) => !priceNumber(productPrice(cartProduct(item)))).length;
+  const totalLabel = unknownCount ? (total ? "Total parcial" : "Total por confirmar") : "Total estimado";
+  const totalText = total ? formatCOP(total) : "Consultar";
   return `Hola ${STORE_INFO.name} 🌵, quiero hacer este pedido:
 
 ${lines.join("\n")}
 
-Total estimado: ${formatCOP(total)}
-¿Me confirman disponibilidad y valor final?`;
+${totalLabel}: ${totalText}
+¿Me confirman disponibilidad y los precios pendientes?`;
 }
 
 function wireCart() {

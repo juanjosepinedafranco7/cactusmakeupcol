@@ -2,6 +2,12 @@ const modalOverlay = document.getElementById("modalOverlay");
 const modalContent = document.getElementById("modalContent");
 
 function priceBlockHTML(product) {
+  if (product.agotado) {
+    return `<div class="price-block"><div class="price-tile hot"><div class="tlabel">Disponibilidad</div><div class="tval">Agotado</div></div></div>`;
+  }
+  if (product.consultar) {
+    return `<div class="price-block"><div class="price-tile hot"><div class="tlabel">Precio</div><div class="tval">Consultar</div><div class="tnote">Confírmalo por WhatsApp</div></div></div>`;
+  }
   if (product.unico) {
     return `<div class="price-block">
       <div class="price-tile hot">
@@ -32,7 +38,7 @@ function openProductModal(product) {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
     </button>
     <div class="modal-hero">
-      ${product.image ? `<img class="modal-product-photo" src="${product.image}" alt="${product.name}">` : `<div class="modal-icon" style="background:${meta.color}">${svgIcon(meta.icon)}</div>`}
+      ${product.image ? `<div class="image-stage modal-product-stage"><span class="cactus-loader" aria-hidden="true"><span class="loader-cactus">🌵</span><i class="loader-sparkle">✦</i></span><img class="modal-product-photo" src="${product.image}" alt="${product.name}" decoding="async"></div>` : `<div class="modal-icon" style="background:${meta.color}">${svgIcon(meta.icon)}</div>`}
       <span class="m-cat">${product.catLabel}</span>
       <h3>${product.name}</h3>
       <div class="m-brand">Marca: ${product.brand}</div>
@@ -50,6 +56,7 @@ function openProductModal(product) {
   `;
 
   modalOverlay.classList.add("open");
+  initImageLoaders(modalContent);
   document.getElementById("modalCloseBtn").addEventListener("click", closeProductModal);
   document.body.style.overflow = "hidden";
 }

@@ -23,8 +23,13 @@ header.site.scrolled{box-shadow:0 8px 24px -16px rgba(43,33,29,.3);}
 .logo{display:flex;align-items:center;gap:10px;}
 /* Preserve the original transparent Cactus logo PNG in page styles and dark mode. */
 img.logo-mark{filter:none !important;mix-blend-mode:normal !important;opacity:1 !important;}
-.logo-mark{width:42px;height:42px;flex:none;object-fit:contain;}
+.logo-image-stage{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center;overflow:visible;}
+.logo-mark{width:42px;height:42px;flex:none;object-fit:contain;position:absolute;inset:0;transition:opacity .35s ease,transform .35s ease;}
+.logo-image-stage:not(.is-loaded) .logo-mark{opacity:0;}
+.logo-image-stage.is-loaded .logo-mark{opacity:1;}
+.logo .logo-image-stage{width:48px;height:48px;}
 .logo .logo-mark{width:48px;height:48px;}
+.footer-logo .logo-image-stage{width:36px;height:36px;}
 .footer-logo .logo-mark{width:36px;height:36px;}
 .logo-text{line-height:1;}
 .logo-text .top{font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:.2px;}
@@ -203,6 +208,7 @@ footer{background:var(--ink);color:var(--sand);padding:56px 0 26px;}
   .utility-item{justify-content:center;line-height:1.4;}
   .nav{gap:8px;padding:10px 0;}
   .logo{gap:7px;min-width:0;}
+  .logo .logo-image-stage{width:42px;height:42px;}
   .logo .logo-mark{width:42px;height:42px;}
   .logo-text .top{font-size:clamp(14px,4vw,18px);white-space:nowrap;}
   .logo-text .top .accent{font-size:clamp(17px,4.7vw,22px);}
@@ -263,6 +269,7 @@ footer{background:var(--ink);color:var(--sand);padding:56px 0 26px;}
 @media (max-width:380px){
   .wrap{padding-left:14px;padding-right:14px;}
   .logo{gap:5px;}
+  .logo .logo-image-stage{width:36px;height:36px;}
   .logo .logo-mark{width:36px;height:36px;}
   .logo-text .top{font-size:13px;}
   .logo-text .top .accent{font-size:16px;}

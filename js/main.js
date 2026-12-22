@@ -148,6 +148,7 @@ function init() {
   wireGenericWhatsAppLinks();
   wireCart();
   buildBrandOptions();
+  initImageLoaders(document);
   buildBrandStrip();
   buildCategoryChips();
   updateHeaderStats();

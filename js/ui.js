@@ -1,15 +1,37 @@
 function formatPriceMeta(product) {
+  if (product.agotado) return `<div class="price-sub">No disponible</div>`;
+  if (product.consultar) return `<div class="price-sub">Precio por confirmar</div>`;
   if (product.unico) return `<div class="price-sub">Precio único</div>`;
   return `<div class="price-sub">Mayorista<br>${product.mayor}</div>`;
 }
 
+function imageLoadingHTML(extraClass = "") {
+  return `<span class="cactus-loader ${extraClass}" aria-hidden="true"><span class="loader-cactus">🌵</span><i class="loader-sparkle">✦</i></span>`;
+}
+
+function initImageLoaders(root = document) {
+  root.querySelectorAll(".image-stage img").forEach((image) => {
+    if (image.dataset.loadingTracked) return;
+    image.dataset.loadingTracked = "true";
+    const stage = image.closest(".image-stage");
+    const loaded = () => stage?.classList.add("is-loaded");
+    const failed = () => stage?.classList.add("is-failed");
+    image.addEventListener("load", loaded, { once: true });
+    image.addEventListener("error", failed, { once: true });
+    if (image.complete) image.naturalWidth ? loaded() : failed();
+  });
+}
+
 function cardHTML(product) {
   const meta = CATEGORY_META[product.cat] || { label: product.catLabel, icon: "drop", color: "#B9975C" };
-  const priceMain = product.detal || product.unico;
+  const priceMain = product.agotado ? "Agotado" : product.consultar ? "Consultar" : product.detal || product.unico;
+  const imageHTML = product.image
+    ? `<div class="image-stage product-image-stage">${imageLoadingHTML()}<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy" decoding="async"></div>`
+    : `<div class="card-icon pop" style="background:${meta.color}">${svgIcon(meta.icon)}</div>`;
   return `
   <div class="card reveal" data-id="${product.id}">
     <div class="card-cat">${product.catLabel}</div>
-    ${product.image ? `<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy">` : `<div class="card-icon pop" style="background:${meta.color}">${svgIcon(meta.icon)}</div>`}
+    ${imageHTML}
     <h3>${product.name}</h3>
     <div class="brand">${product.brand}</div>
     <div class="price-row">
@@ -18,8 +40,8 @@ function cardHTML(product) {
     </div>
     <div class="card-actions">
       <button class="detail-btn" data-detail="${product.id}">Ver detalle</button>
-      <button class="cart-add-btn" data-cart-add="${product.id}" type="button">
-        <span aria-hidden="true">＋</span> Agregar
+      <button class="cart-add-btn" data-cart-add="${product.id}" type="button" ${product.agotado ? "disabled" : ""}>
+        ${product.agotado ? "Agotado" : `<span aria-hidden="true">＋</span> Agregar`}
       </button>
     </div>
   </div>`;
@@ -66,6 +88,7 @@ function renderProductGrid() {
     </div>`;
   } else {
     grid.innerHTML = items.map(cardHTML).join("");
+    initImageLoaders(grid);
   }
   renderPagination(totalPages);
 }
@@ -110,6 +133,7 @@ function buildBrandStrip() {
   // duplicate for seamless marquee loop
   track.innerHTML = label + chips + chips;
   strip.appendChild(track);
+  initImageLoaders(strip);
 }
 
 function buildCategoryChips() {
