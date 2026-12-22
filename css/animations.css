@@ -1,0 +1,100 @@
+/* ---------- keyframes ---------- */
+@keyframes pulse-wa{
+  0%{box-shadow:0 14px 30px -10px rgba(20,17,13,.6),0 0 0 0 rgba(20,17,13,.5);}
+  70%{box-shadow:0 14px 30px -10px rgba(20,17,13,.6),0 0 0 16px rgba(20,17,13,0);}
+  100%{box-shadow:0 14px 30px -10px rgba(20,17,13,.6),0 0 0 0 rgba(20,17,13,0);}
+}
+
+@keyframes shimmer{
+  0%{background-position:100% 0;}
+  100%{background-position:0 0;}
+}
+
+@keyframes marquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes scaleIn{
+  from{opacity:0;transform:scale(.92) translateY(10px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+
+@keyframes floatTag{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+@keyframes iconPop{
+  0%{transform:scale(.6) rotate(-10deg);opacity:0;}
+  60%{transform:scale(1.08) rotate(3deg);opacity:1;}
+  100%{transform:scale(1) rotate(0);}
+}
+
+@keyframes drawIcon{
+  from{stroke-dashoffset:120;}
+  to{stroke-dashoffset:0;}
+}
+
+/* ---------- entrance animations ---------- */
+.hero h1, .hero p.lede, .hero-ctas, .hero-stats{
+  animation:fadeSlideUp .7s var(--ease-out) both;
+}
+.hero p.lede{animation-delay:.08s;}
+.hero-ctas{animation-delay:.16s;}
+.hero-stats{animation-delay:.24s;}
+.eyebrow{animation:fadeSlideUp .6s var(--ease-out) both;}
+
+.hang-tag{animation:fadeSlideUp .7s var(--ease-out) both, floatTag 5s ease-in-out infinite;}
+.tag-1{animation-delay:0s, .2s;}
+.tag-2{animation-delay:.08s, .6s;}
+.tag-3{animation-delay:.16s, 1s;}
+.tag-4{animation-delay:.24s, .4s;}
+.hang-tag .icon svg{stroke-dasharray:120;stroke-dashoffset:0;}
+
+/* product cards: staggered reveal, re-triggered on render via .reveal class */
+.card.reveal{
+  animation:fadeSlideUp .5s var(--ease-out) both;
+}
+.card.reveal:nth-child(1){animation-delay:.02s;}
+.card.reveal:nth-child(2){animation-delay:.05s;}
+.card.reveal:nth-child(3){animation-delay:.08s;}
+.card.reveal:nth-child(4){animation-delay:.11s;}
+.card.reveal:nth-child(5){animation-delay:.14s;}
+.card.reveal:nth-child(6){animation-delay:.17s;}
+.card.reveal:nth-child(7){animation-delay:.20s;}
+.card.reveal:nth-child(8){animation-delay:.23s;}
+.card.reveal:nth-child(9){animation-delay:.26s;}
+.card.reveal:nth-child(10){animation-delay:.29s;}
+.card.reveal:nth-child(11){animation-delay:.32s;}
+.card.reveal:nth-child(12){animation-delay:.35s;}
+
+.card-icon.pop{animation:iconPop .5s var(--ease-spring) both;}
+
+/* scroll reveal for generic sections */
+.observe-fade{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s var(--ease-out), transform .7s var(--ease-out);
+}
+.observe-fade.in-view{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* modal entrance */
+.modal-overlay.open .modal{
+  animation:scaleIn .32s var(--ease-spring) both;
+}
+.modal-overlay.open .modal-icon{
+  animation:iconPop .5s .1s var(--ease-spring) both;
+}
+
+/* button ripple-ish tap feedback already handled via transform in components.css */
+
+/* image / icon micro interaction on card hover already in components.css (.card:hover .card-icon) */
