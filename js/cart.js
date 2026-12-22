@@ -70,7 +70,7 @@ function renderCart() {
     const subtotal = priceNumber(price) * item.quantity;
     return `<article class="cart-item">
       ${product.image ? `<img class="cart-item-photo" src="${product.image}" alt="" loading="lazy">` : `<div class="cart-item-photo cart-item-placeholder" aria-hidden="true">🌵</div>`}
-      <div class="cart-item-info"><h3>${product.name}</h3><p>${product.brand} · ${price} c/u</p><strong>${subtotal ? formatCOP(subtotal) : "Precio por confirmar"}</strong></div>
+      <div class="cart-item-info"><h3>${product.name}</h3><p>${product.brand ? `${product.brand} · ` : ""}${price} c/u</p><strong>${subtotal ? formatCOP(subtotal) : "Precio por confirmar"}</strong></div>
       <div class="cart-item-controls" aria-label="Cantidad">
         <button type="button" data-cart-decrease="${product.id}" aria-label="Disminuir cantidad de ${product.name}">−</button>
         <span>${item.quantity}</span>
@@ -111,7 +111,7 @@ function cartOrderMessage() {
     const product = cartProduct(item);
     const price = productPrice(product);
     const subtotal = priceNumber(price) * item.quantity;
-    return `• ${product.name} (${product.brand}) x${item.quantity} — ${price} c/u${subtotal ? ` — ${formatCOP(subtotal)}` : ""}`;
+    return `• ${product.name}${product.brand ? ` (${product.brand})` : ""} x${item.quantity} — ${price} c/u${subtotal ? ` — ${formatCOP(subtotal)}` : ""}`;
   });
   const total = cartItems.reduce((sum, item) => sum + priceNumber(productPrice(cartProduct(item))) * item.quantity, 0);
   const unknownCount = cartItems.filter((item) => !priceNumber(productPrice(cartProduct(item)))).length;

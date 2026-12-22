@@ -60,7 +60,7 @@ function getPaginatedProducts(list) {
 }
 
 function getUniqueBrands() {
-  return [...new Set(PRODUCTS.map((p) => p.brand))].sort();
+  return [...new Set(PRODUCTS.map((p) => p.brand).filter(Boolean))].sort();
 }
 
 function getCategoryCounts() {

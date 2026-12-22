@@ -41,7 +41,7 @@ function openProductModal(product) {
       ${product.image ? `<div class="image-stage modal-product-stage"><span class="cactus-loader" aria-hidden="true"><span class="loader-cactus">🌵</span><i class="loader-sparkle">✦</i></span><img class="modal-product-photo" src="${product.image}" alt="${product.name}" decoding="async"></div>` : `<div class="modal-icon" style="background:${meta.color}">${svgIcon(meta.icon)}</div>`}
       <span class="m-cat">${product.catLabel}</span>
       <h3>${product.name}</h3>
-      <div class="m-brand">Marca: ${product.brand}</div>
+      ${product.brand ? `<div class="m-brand">Marca: ${product.brand}</div>` : ""}
     </div>
     <div class="modal-body">
       <p class="desc">${product.desc}</p>

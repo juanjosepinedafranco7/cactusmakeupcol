@@ -43,7 +43,7 @@ function waLink(message) {
 
 function orderMessage(product) {
   const price = product.detal || product.unico;
-  return `Hola ${STORE_INFO.name} 🌵, quiero pedir: ${product.name} (${product.brand}) - ${price}. ¿Está disponible?`;
+  return `Hola ${STORE_INFO.name} 🌵, quiero pedir: ${product.name}${product.brand ? ` (${product.brand})` : ""} - ${price}. ¿Está disponible?`;
 }
 
 function genericMessage() {

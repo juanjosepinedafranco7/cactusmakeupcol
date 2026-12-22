@@ -33,7 +33,7 @@ function cardHTML(product) {
     <div class="card-cat">${product.catLabel}</div>
     ${imageHTML}
     <h3>${product.name}</h3>
-    <div class="brand">${product.brand}</div>
+    ${product.brand ? `<div class="brand">${product.brand}</div>` : ""}
     <div class="price-row">
       <div class="price-main">${priceMain}</div>
       ${formatPriceMeta(product)}
