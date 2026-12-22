@@ -21,6 +21,8 @@ header.site{
 header.site.scrolled{box-shadow:0 8px 24px -16px rgba(43,33,29,.3);}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px;}
 .logo{display:flex;align-items:center;gap:10px;}
+/* Preserve the original transparent Cactus logo PNG in page styles and dark mode. */
+img.logo-mark{filter:none !important;mix-blend-mode:normal !important;opacity:1 !important;}
 .logo-mark{width:42px;height:42px;flex:none;object-fit:contain;}
 .logo .logo-mark{width:48px;height:48px;}
 .footer-logo .logo-mark{width:36px;height:36px;}
