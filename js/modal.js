@@ -42,11 +42,13 @@ function openProductModal(product) {
       <span class="m-cat">${product.catLabel}</span>
       <h3>${product.name}</h3>
       ${product.brand ? `<div class="m-brand">Marca: ${product.brand}</div>` : ""}
+      ${Array.isArray(product.tonos) && product.tonos.length ? `<label class="modal-tone-control">Elige tono de referencia<select id="modalToneSelect">${product.tonos.map((tone) => `<option value="${tone.name}">${tone.name}</option>`).join("")}</select><span class="tone-swatches">${product.tonos.map((tone, index) => `<button type="button" class="tone-swatch ${index === 0 ? "active" : ""}" data-modal-tone="${tone.name}" aria-label="${tone.name}" style="--swatch:${tone.color}"></button>`).join("")}</span><small>Confirma el tono disponible por WhatsApp.</small></label>` : ""}
     </div>
     <div class="modal-body">
       <p class="desc">${product.desc}</p>
       ${priceBlockHTML(product)}
       <div class="modal-cta">
+        <button class="btn btn-ghost-green" id="modalAddToCart" type="button" ${product.agotado ? "disabled" : ""}>${product.agotado ? "Agotado" : "Agregar a la bolsa"}</button>
         <a href="${waLink(orderMessage(product))}" target="_blank" rel="noopener" class="btn btn-ghost-green">
           ${svgIcon("_wa", 'width="15" height="15"')}
           Pedir por WhatsApp
@@ -56,13 +58,24 @@ function openProductModal(product) {
   `;
 
   modalOverlay.classList.add("open");
+  modalOverlay.setAttribute("aria-hidden", "false");
   initImageLoaders(modalContent);
   document.getElementById("modalCloseBtn").addEventListener("click", closeProductModal);
+  document.getElementById("modalAddToCart")?.addEventListener("click", () => {
+    const tone = document.getElementById("modalToneSelect")?.value || "";
+    addToCart(product.id, tone);
+    closeProductModal();
+  });
+  modalContent.querySelectorAll("[data-modal-tone]").forEach((button) => button.addEventListener("click", () => {
+    document.getElementById("modalToneSelect").value = button.dataset.modalTone;
+    modalContent.querySelectorAll("[data-modal-tone]").forEach((item) => item.classList.toggle("active", item === button));
+  }));
   document.body.style.overflow = "hidden";
 }
 
 function closeProductModal() {
   modalOverlay.classList.remove("open");
+  modalOverlay.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 

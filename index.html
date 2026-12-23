@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cactus Makeup Col · Catálogo</title>
+<meta name="theme-color" content="#f6f1e9">
+<title>Cactus Makeup Col · Maquillaje colombiano</title>
+<meta name="description" content="Maquillaje colombiano, skincare y accesorios. Compra al detal o por mayor con Cactus Makeup Col en Circasia, Quindío. Pedidos por WhatsApp.">
 <link rel="icon" type="image/png" href="https://res.cloudinary.com/gobieqlb/image/upload/v1785930789/460475D0-F2A3-4674-AA06-ACC893B9D497_ocxeo1.png">
 <link rel="apple-touch-icon" href="https://res.cloudinary.com/gobieqlb/image/upload/v1785930789/460475D0-F2A3-4674-AA06-ACC893B9D497_ocxeo1.png">
-<meta name="description" content="Catálogo de maquillaje colombiano Cactus Makeup Col. Tienda física y virtual en Circasia, Quindío. Pedidos directos por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
@@ -18,302 +19,80 @@
 <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
-
-<!-- ============ UTILITY BAR ============ -->
-<div class="utility">
-  <div class="wrap">
-    <div class="utility-item"><a href="#" data-wa="generic" target="_blank" rel="noopener">💬 +57 314 331 8612 — pedidos por WhatsApp</a></div>
-  </div>
-</div>
-
-<!-- ============ HEADER ============ -->
+<div class="utility"><div class="wrap utility-inner"><span>Circasia, Quindío · Envíos a toda Colombia</span><a href="#pagos">Compra al detal y al por mayor</a></div></div>
 <header class="site">
   <div class="wrap nav">
-    <a href="#top" class="logo">
+    <a href="#inicio" class="logo" aria-label="Cactus Makeup Col, inicio">
       <span class="image-stage logo-image-stage"><span class="cactus-loader logo-loader" aria-hidden="true"><span class="loader-cactus">🌵</span><i class="loader-sparkle">✦</i></span><img class="logo-mark" src="https://res.cloudinary.com/gobieqlb/image/upload/v1785930789/460475D0-F2A3-4674-AA06-ACC893B9D497_ocxeo1.png" alt="Logo Cactus Makeup Col"></span>
-      <div class="logo-text">
-        <div class="top"><span class="accent">Cactus</span> Makeup Col</div>
-        <div class="bottom">Tienda de belleza</div>
-      </div>
+      <span class="logo-text"><span class="logo-name">Cactus Makeup Col</span><span class="logo-caption">Tienda de belleza</span></span>
     </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#catalogo">Catálogo</a>
-      <a href="#info">Cómo comprar</a>
-      <a href="#pagos">Envíos y pagos</a>
-      <a href="#contacto">Contacto</a>
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#temporada">Temporada</a><a href="#ramos">Ramos</a><a href="#info">Cómo comprar</a><a href="#pagos">Envíos y pagos</a><a href="#tienda">La tienda</a>
     </nav>
     <div class="nav-actions">
-      <button class="cart-trigger" id="cartOpenBtn" type="button" aria-label="Abrir carrito">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 002 1.6h8.9a2 2 0 002-1.6L22 8H6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-        <span>Carrito</span><span class="cart-count" id="cartCount" aria-live="polite">0</span>
-      </button>
-      <a href="#contacto" class="btn btn-outline">Contacto</a>
-      <a href="#" data-wa="generic" target="_blank" rel="noopener" class="btn btn-primary">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.11-1.34A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.42-4.4-1.15l-.31-.18-3.16.83.84-3.08-.2-.32A7.94 7.94 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.6c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14 0-.3-.02-.46-.02s-.42.06-.64.3c-.22.24-.85.83-.85 2.02 0 1.19.87 2.34.99 2.5.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
-        WhatsApp
-      </a>
+      <button class="cart-trigger" id="cartOpenBtn" type="button" aria-label="Abrir bolsa de compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 002 1.6h8.9a2 2 0 002-1.6L22 8H6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-trigger-label">Bolsa</span><span class="cart-count" id="cartCount" aria-live="polite">0</span></button>
+      <a href="#contacto" class="btn btn-outline desktop-contact">Contacto</a>
+      <a href="#" data-wa="generic" target="_blank" rel="noopener" class="btn btn-primary desktop-whatsapp">WhatsApp</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
-    </button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg></button>
   </div>
 </header>
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">
-        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
-        18 marcas · Envíos a toda Colombia
-      </span>
-      <h1>Maquillaje colombiano, <em>directo a tu WhatsApp</em></h1>
-      <p class="lede">Explora el catálogo completo de Cactus Makeup Col: skincare, base, labios, ojos y accesorios. Elige, escribe por WhatsApp y listo — nosotras nos encargamos del resto.</p>
-      <div class="hero-ctas">
-        <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
-        <a href="#" data-wa="generic" target="_blank" rel="noopener" class="btn btn-outline">Escribir por WhatsApp</a>
+<main>
+  <section class="hero editorial-hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Belleza colombiana · Circasia, Quindío</span>
+        <h1>Maquillaje colombiano <em>para todos los días.</em></h1>
+        <p class="lede">Tus favoritos de belleza, al detal o al por mayor. Arma tu bolsa y confirma tu pedido directamente con nuestro equipo por WhatsApp.</p>
+        <div class="hero-ctas"><a href="#catalogo" class="btn btn-primary">Explorar catálogo <span aria-hidden="true">↗</span></a><a href="#ramos" class="btn btn-outline">Ver ramos y regalos</a></div>
+        <div class="hero-trust"><span>Marcas que amas</span><span>Compra segura por WhatsApp</span><span>Envíos a Colombia</span></div>
+        <div class="hero-stats"><div class="stat"><b id="statProducts">0</b><span>Productos</span></div><div class="stat"><b id="statBrands">0</b><span>Marcas</span></div><div class="stat"><b>1–2</b><span>Días para alistar</span></div></div>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><b id="statProducts">0</b><span>Productos</span></div>
-        <div class="stat"><b id="statBrands">0</b><span>Marcas</span></div>
-        <div class="stat"><b id="statCats">0</b><span>Categorías</span></div>
-        <div class="stat"><b>1–2</b><span>Días para despachar</span></div>
+      <div class="hero-visual">
+        <div class="hero-orbit"></div><div class="hero-photo-frame"><span class="hero-photo-loader" aria-hidden="true">🌵</span><img id="heroProductPhoto" alt="Selección de maquillaje Cactus Makeup Col"><div class="hero-photo-caption"><span>Producto estrella del día</span><strong id="heroProductName">Belleza para todos los días</strong></div></div>
+        <div class="hero-note hero-note-top"><span class="note-icon">✳</span><span>Selección<br>colombiana</span></div><div class="hero-note hero-note-bottom"><span class="note-icon">♡</span><span>Hecho para<br>sentirte tú</span></div>
       </div>
     </div>
-    <div class="tag-stage">
-      <div class="dot-field"></div>
-      <div class="hang-tag tag-1">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c-3 3-5 6-5 9a5 5 0 0010 0c0-3-2-6-5-9z"/></svg></div>
-        <h4>Labios</h4><p>Tintas · Gloss</p>
-      </div>
-      <div class="hang-tag tag-2">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></div>
-        <h4>Rostro</h4><p>Base · Corrector · Polvo</p>
-      </div>
-      <div class="hang-tag tag-3">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h4>Ojos</h4><p>Sombras · Pestañina</p>
-      </div>
-      <div class="hang-tag tag-4">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M4 7l8-5 8 5M4 7v10l8 5 8-5V7"/></svg></div>
-        <h4>Accesorios</h4><p>Cabello · Brochas</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ BRAND STRIP ============ -->
-<div class="brand-strip">
-  <div class="wrap" id="brandStrip" style="overflow:hidden;"></div>
-</div>
-
-<!-- ============ CATALOGO ============ -->
-<section class="section" id="catalogo">
-  <div class="wrap">
-    <div class="section-head observe-fade">
-      <div>
-        <span class="kicker">Catálogo completo</span>
-        <h2>Encuentra tu próximo producto favorito</h2>
-        <p>Filtra por categoría o marca, busca por nombre y agrega directo a tu pedido de WhatsApp.</p>
-      </div>
-    </div>
-
-    <div class="controls observe-fade">
-      <div class="search-row">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
-          <input type="text" id="searchInput" placeholder="Buscar producto, ej: pestañina, base, rubor...">
-        </div>
-        <select class="brand-select" id="brandSelect">
-          <option value="">Todas las marcas</option>
-        </select>
-      </div>
-      <div class="chip-row" id="categoryChips"></div>
-    </div>
-
-    <div class="results-meta">
-      <span id="resultsCount">Mostrando 0 productos</span>
-      <label>Ordenar por
-        <select id="sortSelect">
-          <option value="relevance">Relevancia</option>
-          <option value="price-asc">Precio: menor a mayor</option>
-          <option value="price-desc">Precio: mayor a menor</option>
-          <option value="name-asc">Nombre A–Z</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="grid" id="productGrid"></div>
-    <div class="pagination" id="pagination"></div>
-  </div>
-</section>
-
-<!-- ============ INFO SECTION ============ -->
-<section class="section" id="info">
-  <div class="wrap">
-    <div class="section-head observe-fade">
-      <div>
-        <span class="kicker">Guía rápida</span>
-        <h2>Cómo comprar en 4 pasos</h2>
-        <p>Así de fácil es hacer tu pedido, sin filas ni complicaciones.</p>
-      </div>
-    </div>
-    <div class="info-grid observe-fade">
-      <div class="info-card">
-        <span class="num">01</span>
-        <h4>Elige tu producto</h4>
-        <p>Explora el catálogo, filtra por categoría o marca y guarda una captura del producto que más te guste.</p>
-      </div>
-      <div class="info-card">
-        <span class="num">02</span>
-        <h4>Escríbenos por WhatsApp</h4>
-        <p>Envía la imagen o el nombre del artículo, indicando cantidad. Nuestro botón de WhatsApp te lleva directo al chat.</p>
-      </div>
-      <div class="info-card">
-        <span class="num">03</span>
-        <h4>Confirma tu pago</h4>
-        <p>Te enviamos la orden de compra con los métodos de pago disponibles y confirmamos apenas se refleje.</p>
-      </div>
-      <div class="info-card">
-        <span class="num">04</span>
-        <h4>Recibe tu pedido</h4>
-        <p>Alistamos y despachamos en 1 a 2 días hábiles. Hacemos envíos a todo Colombia de forma ágil y segura.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PAGOS Y ENVIOS ============ -->
-<section class="section" id="pagos" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-  <div class="wrap">
-    <div class="section-head observe-fade">
-      <div>
-        <span class="kicker">Compras</span>
-        <h2>Detal, al por mayor, envíos y pagos</h2>
-        <p>Toda la información que necesitas antes de hacer tu pedido.</p>
-      </div>
-    </div>
-    <div class="info-grid observe-fade">
-      <div class="info-card">
-        <h4>🛍️ Compra al detal</h4>
-        <p>Para todas tus compras, sin monto mínimo. Ideal si quieres probar uno o dos productos.</p>
-      </div>
-      <div class="info-card">
-        <h4>📦 Compra al por mayor</h4>
-        <p>En compras iguales o superiores a <strong>$180.000 COP</strong> accedes a precio especial exclusivo. Aplica solo con pago por transferencia o efectivo, sin recompra.</p>
-      </div>
-      <div class="info-card">
-        <h4>🚚 Envíos a toda Colombia</h4>
-        <p>Se despachan en 1 a 2 días hábiles (lunes a viernes) vía Coordinadora o Interrapidísimo. El valor del envío corre por cuenta del comprador según tarifa y peso.</p>
-      </div>
-      <div class="info-card">
-        <h4>⏱️ Tiempos de pago</h4>
-        <p>Las transferencias interbancarias pueden tardar hasta 3 días hábiles en reflejarse. El pedido se despacha una vez confirmado el pago.</p>
-      </div>
-    </div>
-
-    <div class="pay-strip observe-fade">
-      <div class="pay-item"><b>Nequi / Daviplata</b><span>Número: 314 331 8612</span></div>
-      <div class="pay-item"><b>Llave</b><span>3143318612 · Alexa Pineda</span></div>
-      <div class="pay-item"><b>Tarjeta de crédito</b><span>Link de pago, compras desde $100.000</span></div>
-      <div class="pay-item"><b>Addi</b><span>Disponible desde $150.000</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA BANNER ============ -->
-<section class="section">
-  <div class="wrap">
-    <div class="cta-banner observe-fade">
-      <div>
-        <h2>¿Ya sabes qué quieres llevar?</h2>
-        <p>Escríbenos por WhatsApp y arma tu pedido con nuestro equipo en minutos.</p>
-      </div>
-      <a href="#" data-wa="generic" target="_blank" rel="noopener" class="btn btn-primary">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.11-1.34A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.42-4.4-1.15l-.31-.18-3.16.83.84-3.08-.2-.32A7.94 7.94 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.6c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14 0-.3-.02-.46-.02s-.42.06-.64.3c-.22.24-.85.83-.85 2.02 0 1.19.87 2.34.99 2.5.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
-        Escribir ahora
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer id="contacto">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">
-          <span class="image-stage logo-image-stage"><span class="cactus-loader logo-loader" aria-hidden="true"><span class="loader-cactus">🌵</span><i class="loader-sparkle">✦</i></span><img class="logo-mark" src="https://res.cloudinary.com/gobieqlb/image/upload/v1785930789/460475D0-F2A3-4674-AA06-ACC893B9D497_ocxeo1.png" alt="Logo Cactus Makeup Col"></span>
-          <div class="logo-text"><div class="top"><span class="accent" style="color:var(--dusty)">Cactus</span> Makeup Col</div></div>
-        </div>
-        <p>Tienda de maquillaje colombiano. Física y virtual, pedidos por WhatsApp, envíos a todo el país.</p>
-        <div class="footer-social">
-          <a href="#" data-wa="generic" target="_blank" rel="noopener" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.11-1.34A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
-          </a>
-          <a href="#" aria-label="Instagram" title="Agrega tu enlace de Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-          </a>
-          <a href="#" aria-label="TikTok" title="Agrega tu enlace de TikTok">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 2 3.9 4 4v3c-1.5 0-3-.5-4-1.3V15a5 5 0 11-5-5c.3 0 .7 0 1 .1v2.9a2.2 2.2 0 102 2.2V3h2z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div>
-        <h5>Catálogo</h5>
-        <a href="#catalogo" data-cat="">Ver todo</a>
-        <a href="#catalogo" data-cat="rostro">Rostro</a>
-        <a href="#catalogo" data-cat="ojos">Ojos</a>
-        <a href="#catalogo" data-cat="labios">Labios</a>
-        <a href="#catalogo" data-cat="facial">Cuidado facial</a>
-      </div>
-      <div>
-        <h5>Tienda</h5>
-        <a href="#info">Cómo comprar</a>
-        <a href="#pagos">Envíos</a>
-        <a href="#pagos">Medios de pago</a>
-      </div>
-      <div>
-        <h5>Contacto</h5>
-        <p>Calle 5 # 14-53, local 1<br>Circasia, Quindío</p>
-        <a href="#" data-wa="generic" target="_blank" rel="noopener">+57 314 331 8612</a>
-        <p>Tienda física y virtual</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Cactus Makeup Col. Todos los derechos reservados.</span>
-      <span>Hecho con 🌵 en Quindío, Colombia</span>
-    </div>
-  </div>
-</footer>
-
-<a href="#" data-wa="generic" target="_blank" rel="noopener" class="fab-wa" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.11-1.34A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.42-4.4-1.15l-.31-.18-3.16.83.84-3.08-.2-.32A7.94 7.94 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.6c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14 0-.3-.02-.46-.02s-.42.06-.64.3c-.22.24-.85.83-.85 2.02 0 1.19.87 2.34.99 2.5.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
-</a>
-
-<!-- ============ MODAL ============ -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalContent"></div>
-</div>
-
-<!-- ============ CARRITO ============ -->
-<div class="modal-overlay" id="cartOverlay" aria-hidden="true">
-  <section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-    <button class="modal-close" id="cartCloseBtn" type="button" aria-label="Cerrar carrito">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
-    </button>
-    <div class="cart-head"><span class="kicker">Tu selección</span><h2 id="cartTitle">Carrito de compras</h2></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-footer" id="cartFooter"></div>
   </section>
-</div>
-
-<script src="js/config.js"></script>
-<script src="js/data.js"></script>
-<script src="js/state.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/modal.js"></script>
-<script src="js/cart.js"></script>
-<script src="js/main.js"></script>
+  <div class="beauty-marquee" aria-label="Envíos a toda Colombia, venta al detal y por mayor, Circasia Quindío y ramos personalizados"><div class="beauty-marquee-track"><span>Envíos a toda Colombia <i>✳</i> Detal y por mayor desde $180.000 <i>✳</i> Circasia, Quindío <i>✳</i> Ramos personalizados <i>✳</i></span><span aria-hidden="true">Envíos a toda Colombia <i>✳</i> Detal y por mayor desde $180.000 <i>✳</i> Circasia, Quindío <i>✳</i> Ramos personalizados <i>✳</i></span></div></div>
+  <div class="brand-strip"><div class="wrap" id="brandStrip"></div></div>
+  <section class="section seasonal-section" id="temporada">
+    <div class="wrap"><div class="section-head"><div><span class="kicker">Ediciones especiales</span><h2>Pequeños momentos, grandes detalles.</h2><p>Preventas y productos de temporada para regalar o darte un gusto.</p></div><a href="#catalogo" class="text-link" data-filter-category="preventa">Ver todas las preventas ↗</a></div>
+      <div class="seasonal-banner"><div><span class="season-label">Temporada · preventas</span><h3>Regalos que se sienten especiales.</h3><p>Las preventas se reservan con el 100% del pago. Confirma disponibilidad, fechas y entrega por WhatsApp.</p><a href="#catalogo" class="btn btn-light" data-filter-category="preventa">Explorar preventas</a></div><div class="seasonal-grid" id="seasonalGrid"></div></div>
+    </div>
+  </section>
+  <section class="section catalog-section" id="catalogo">
+    <div class="wrap">
+      <div class="section-head catalog-heading"><div><span class="kicker">Encuentra tus favoritos</span><h2>El beauty spot de tus marcas favoritas.</h2><p>Busca, combina filtros y agrega todo a una bolsa para pedir en un solo mensaje.</p></div><button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">Filtros <span id="activeFilterCount">0</span></button></div>
+      <div class="controls catalog-controls" id="catalogControls">
+        <div class="search-row"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg><input type="search" id="searchInput" placeholder="Busca por producto o marca" aria-label="Buscar producto o marca"></label><select class="brand-select" id="brandSelect" aria-label="Filtrar por marca"><option value="">Todas las marcas</option></select></div>
+        <div class="chip-row" id="categoryChips" aria-label="Categorías"></div>
+        <div class="advanced-filters">
+          <label>Tipo<select id="purchaseTypeFilter"><option value="">Todos los precios</option><option value="detal">Al detal</option><option value="mayor">Aplica por mayor</option></select></label>
+          <label>Categoría<select id="subCategoryFilter"><option value="">Todas las categorías</option></select></label>
+          <label>Precio mínimo<input id="minPriceFilter" type="number" inputmode="numeric" min="0" placeholder="$0"></label>
+          <label>Precio máximo<input id="maxPriceFilter" type="number" inputmode="numeric" min="0" placeholder="Sin límite"></label>
+          <button id="clearFilters" class="clear-filters" type="button">Limpiar filtros</button>
+        </div>
+      </div>
+      <div class="results-meta"><span id="resultsCount">Cargando catálogo…</span><label>Ordenar<select id="sortSelect"><option value="relevance">Destacados</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option></select></label></div>
+      <div class="grid" id="productGrid"></div><div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+  <section class="section bouquet-section" id="ramos"><div class="wrap"><div class="section-head"><div><span class="kicker">Un detalle inolvidable</span><h2>Ramos que florecen a tu manera.</h2><p>Ideas para celebrar, agradecer o sorprender. Cada ramo se cotiza según ocasión, presupuesto y disponibilidad.</p></div><button class="btn btn-outline" type="button" id="customBouquetBtn">Cotizar un ramo personalizado</button></div><div class="bouquet-grid" id="bouquetGrid"></div><div class="bouquet-note"><span aria-hidden="true">✳</span><p>Las composiciones son ideas de referencia. El equipo confirma cada producto y el precio final antes del pago.</p></div></div></section>
+  <section class="community-section section"><div class="wrap community-grid"><div><span class="kicker">La comunidad Cactus</span><h2>Elegido con cariño,<br><em>entregado con cuidado.</em></h2><p>Cuéntanos cómo te fue con tu pedido. Muy pronto compartiremos aquí las reseñas y los ramos reales de nuestra comunidad.</p><a class="text-link" href="https://www.instagram.com/cactusmakeup_col/" target="_blank" rel="noopener">Síguenos en Instagram ↗</a><div class="review-prompt"><span>♡</span><div><strong>¿Ya compraste con nosotras?</strong><p>Tu opinión ayuda a otras personas a elegir sus favoritos.</p></div></div></div><div class="community-gallery" id="communityGallery"></div></div></section>
+  <section class="section process-section" id="info"><div class="wrap"><div class="section-head"><div><span class="kicker">Compra fácil</span><h2>De la bolsa a tu casa, en cuatro pasos.</h2></div></div><div class="info-grid process-grid"><article class="info-card"><span class="num">01</span><h3>Arma tu bolsa</h3><p>Explora el catálogo, elige tus productos y, cuando aplique, selecciona un tono.</p></article><article class="info-card"><span class="num">02</span><h3>Envía el pedido</h3><p>La bolsa prepara un mensaje ordenado con productos, cantidades y tus datos.</p></article><article class="info-card"><span class="num">03</span><h3>Confirma y paga</h3><p>Te confirmamos disponibilidad, valor del envío y medios de pago por WhatsApp.</p></article><article class="info-card"><span class="num">04</span><h3>Alistamos tu pedido</h3><p>Preparamos tu compra y coordinamos el despacho o la entrega local.</p></article></div>
+    <div class="purchase-cards"><article class="purchase-card"><span class="purchase-icon">01</span><h3>Compra al detal</h3><p>Sin monto mínimo. Puedes elegir entre todos los medios de pago disponibles.</p><strong>Para probar algo nuevo o llevarte solo tus favoritos.</strong></article><article class="purchase-card wholesale-card"><span class="purchase-icon">02</span><h3>Compra al por mayor</h3><p>Desde <strong>$180.000 COP</strong> en productos elegibles, pagando en efectivo o transferencia.</p><strong>Sin recompra. Ramos y kits de regalo no suman al mínimo.</strong></article></div>
+  </div></section>
+  <section class="section delivery-section" id="pagos"><div class="wrap"><div class="section-head"><div><span class="kicker">Todo claro antes de comprar</span><h2>Envíos y medios de pago.</h2></div></div><div class="delivery-grid"><article class="delivery-card"><span>01 · Alistamiento</span><h3>1 a 2 días hábiles</h3><p>Preparamos tu pedido después de confirmar disponibilidad y pago.</p></article><article class="delivery-card"><span>02 · Despachos</span><h3>Lunes a viernes</h3><p>Enviamos por Coordinadora o Interrapidísimo. El flete va por cuenta del comprador y se coordina contraentrega cuando el servicio está disponible.</p></article><article class="delivery-card"><span>03 · Circasia</span><h3>Entrega local</h3><p>Consulta la entrega inmediata en Circasia, Quindío, directamente con la tienda.</p></article><article class="delivery-card"><span>04 · Medios de pago</span><h3>Opciones para tu compra</h3><p>Nequi, Daviplata, llave, transferencia o efectivo. Addi desde $150.000 y tarjeta por link desde $100.000.</p></article></div><div class="payment-note"><span>♡</span><p><strong>Compra segura:</strong> los datos bancarios se envían únicamente junto con la orden y confirmación por WhatsApp. Para compras al por mayor aplican efectivo o transferencia.</p></div></div></section>
+  <section class="store-section section" id="tienda"><div class="wrap store-grid"><div><span class="kicker">Visítanos</span><h2>Un cactus cerca de ti.</h2><p>Estamos en el corazón de Circasia, a una cuadra del Parque Bolívar.</p><div class="store-address"><span class="store-pin">⌖</span><div><strong>Cactus Makeup Col</strong><span>Calle 5 # 14-53, Local 1<br>Circasia, Quindío</span><a href="https://maps.google.com/?q=Calle+5+%2314-53+Local+1+Circasia+Quindio" target="_blank" rel="noopener">Cómo llegar con Google Maps ↗</a></div></div><a class="btn btn-primary" href="#" data-wa="generic" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div><a class="map-card" href="https://maps.google.com/?q=Calle+5+%2314-53+Local+1+Circasia+Quindio" target="_blank" rel="noopener" aria-label="Abrir ubicación de Cactus Makeup Col en Google Maps"><span class="map-pattern"></span><span class="map-marker">🌵</span><span class="map-caption"><strong>Circasia, Quindío</strong><span>A una cuadra del Parque Bolívar · Abrir mapa ↗</span></span></a></div></section>
+</main>
+<footer id="contacto"><div class="wrap"><div class="footer-grid"><div><div class="footer-logo"><img class="logo-mark" src="https://res.cloudinary.com/gobieqlb/image/upload/v1785930789/460475D0-F2A3-4674-AA06-ACC893B9D497_ocxeo1.png" alt="Logo Cactus Makeup Col"><span>Cactus Makeup Col</span></div><p>Maquillaje y belleza colombiana. Tienda física y virtual en Circasia, con envíos a todo el país.</p><div class="footer-social"><a href="https://www.instagram.com/cactusmakeup_col/" target="_blank" rel="noopener" aria-label="Instagram de Cactus Makeup Col">Instagram</a><a href="https://www.tiktok.com/@cactusmakeup_col2" target="_blank" rel="noopener" aria-label="TikTok de Cactus Makeup Col">TikTok</a><a href="#" data-wa="generic" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a></div></div><div><h3>Explora</h3><a href="#catalogo">Catálogo</a><a href="#temporada">Temporada y preventas</a><a href="#ramos">Ramos</a></div><div><h3>Información</h3><a href="#info">Cómo comprar</a><a href="#pagos">Envíos y pagos</a><a href="#tienda">La tienda</a></div><div><h3>Contacto</h3><p>Calle 5 # 14-53, Local 1<br>Circasia, Quindío</p><a href="#" data-wa="generic" target="_blank" rel="noopener">+57 314 331 8612</a></div></div><div class="footer-bottom"><span>© 2026 Cactus Makeup Col. Todos los derechos reservados.</span><span>Hecho con 🌵 en Quindío, Colombia</span></div></div></footer>
+<a href="#" data-wa="generic" target="_blank" rel="noopener" class="fab-wa" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.11-1.34A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.42-4.4-1.15l-.31-.18-3.16.83.84-3.08-.2-.32A7.94 7.94 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.6c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14 0-.3-.02-.46-.02s-.42.06-.64.3c-.22.24-.85.83-.85 2.02 0 1.19.87 2.34.99 2.5.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.1 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg></a>
+<button class="mobile-bag-bar" id="mobileBagBtn" type="button"><span>Ver mi bolsa</span><span id="mobileBagTotal">0 productos · $0</span></button>
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true"><div class="modal" id="modalContent" role="dialog" aria-modal="true"></div></div>
+<div class="modal-overlay" id="bouquetModalOverlay" aria-hidden="true"><section class="bouquet-modal" id="bouquetModal" role="dialog" aria-modal="true" aria-labelledby="bouquetModalTitle"></section></div>
+<div class="modal-overlay cart-overlay" id="cartOverlay" aria-hidden="true"><section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><button class="modal-close" id="cartCloseBtn" type="button" aria-label="Cerrar bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button><div class="cart-head"><span class="kicker">Tu selección</span><h2 id="cartTitle">Tu bolsa</h2><p>Revisa tus productos y envía el pedido en un solo mensaje.</p></div><div class="cart-items" id="cartItems"></div><div class="cart-footer" id="cartFooter"></div></section></div>
+<script src="js/config.js"></script><script src="js/data.js"></script><script src="js/state.js"></script><script src="js/ui.js"></script><script src="js/modal.js"></script><script src="js/cart.js"></script><script src="js/experience.js"></script><script src="js/main.js"></script>
 </body>
 </html>

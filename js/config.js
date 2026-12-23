@@ -4,8 +4,11 @@ const WHATSAPP_NUMBER = "573143318612";
 
 const STORE_INFO = {
   name: "Cactus Makeup Col",
-  address: "Calle 5 # 14-53, local 1, Circasia, Quindío",
-  whatsappDisplay: "+57 314 331 8612"
+  address: "Calle 5 # 14-53, Local 1, a una cuadra del Parque Bolívar, Circasia, Quindío",
+  whatsappDisplay: "+57 314 331 8612",
+  instagram: "https://www.instagram.com/cactusmakeup_col/",
+  tiktok: "https://www.tiktok.com/@cactusmakeup_col2",
+  wholesaleThreshold: 180000
 };
 
 const CATEGORY_META = {
@@ -42,7 +45,7 @@ function waLink(message) {
 }
 
 function orderMessage(product) {
-  const price = product.detal || product.unico;
+  const price = product.detal || product.unico || "precio por confirmar";
   return `Hola ${STORE_INFO.name} 🌵, quiero pedir: ${product.name}${product.brand ? ` (${product.brand})` : ""} - ${price}. ¿Está disponible?`;
 }
 

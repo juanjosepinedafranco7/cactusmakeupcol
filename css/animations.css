@@ -1,123 +1,103 @@
-/* ---------- keyframes ---------- */
-@keyframes pulse-wa{
-  0%{box-shadow:0 14px 30px -10px rgba(20,17,13,.6),0 0 0 0 rgba(20,17,13,.5);}
-  70%{box-shadow:0 14px 30px -10px rgba(20,17,13,.6),0 0 0 16px rgba(20,17,13,0);}
-  100%{box-shadow:0 14px 30px -10px rgba(20,17,13,.6),0 0 0 0 rgba(20,17,13,0);}
-}
-
-@keyframes shimmer{
-  0%{background-position:100% 0;}
-  100%{background-position:0 0;}
-}
-
-@keyframes marquee{
-  from{transform:translateX(0);}
-  to{transform:translateX(-50%);}
-}
-
-@keyframes fadeSlideUp{
-  from{opacity:0;transform:translateY(18px);}
-  to{opacity:1;transform:translateY(0);}
-}
-
-@keyframes scaleIn{
-  from{opacity:0;transform:scale(.92) translateY(10px);}
-  to{opacity:1;transform:scale(1) translateY(0);}
-}
-
-@keyframes floatTag{
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-10px);}
-}
-
-@keyframes iconPop{
-  0%{transform:scale(.6) rotate(-10deg);opacity:0;}
-  60%{transform:scale(1.08) rotate(3deg);opacity:1;}
-  100%{transform:scale(1) rotate(0);}
-}
-
-@keyframes drawIcon{
-  from{stroke-dashoffset:120;}
-  to{stroke-dashoffset:0;}
-}
-
-/* ---------- entrance animations ---------- */
-.hero h1, .hero p.lede, .hero-ctas, .hero-stats{
-  animation:fadeSlideUp .7s var(--ease-out) both;
-}
-.hero p.lede{animation-delay:.08s;}
-.hero-ctas{animation-delay:.16s;}
-.hero-stats{animation-delay:.24s;}
-.eyebrow{animation:fadeSlideUp .6s var(--ease-out) both;}
-
-.hang-tag{animation:fadeSlideUp .7s var(--ease-out) both, floatTag 5s ease-in-out infinite;}
-.tag-1{animation-delay:0s, .2s;}
-.tag-2{animation-delay:.08s, .6s;}
-.tag-3{animation-delay:.16s, 1s;}
-.tag-4{animation-delay:.24s, .4s;}
-.hang-tag .icon svg{stroke-dasharray:120;stroke-dashoffset:0;}
-
-/* product cards: staggered reveal, re-triggered on render via .reveal class */
-.card.reveal{
-  animation:fadeSlideUp .5s var(--ease-out) both;
-}
-.card.reveal:nth-child(1){animation-delay:.02s;}
-.card.reveal:nth-child(2){animation-delay:.05s;}
-.card.reveal:nth-child(3){animation-delay:.08s;}
-.card.reveal:nth-child(4){animation-delay:.11s;}
-.card.reveal:nth-child(5){animation-delay:.14s;}
-.card.reveal:nth-child(6){animation-delay:.17s;}
-.card.reveal:nth-child(7){animation-delay:.20s;}
-.card.reveal:nth-child(8){animation-delay:.23s;}
-.card.reveal:nth-child(9){animation-delay:.26s;}
-.card.reveal:nth-child(10){animation-delay:.29s;}
-.card.reveal:nth-child(11){animation-delay:.32s;}
-.card.reveal:nth-child(12){animation-delay:.35s;}
-
-.card-icon.pop{animation:iconPop .5s var(--ease-spring) both;}
-
-/* scroll reveal for generic sections */
-.observe-fade{
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity .7s var(--ease-out), transform .7s var(--ease-out);
-}
-.observe-fade.in-view{
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* modal entrance */
-.modal-overlay.open .modal{
-  animation:scaleIn .32s var(--ease-spring) both;
-}
-.modal-overlay.open .modal-icon{
-  animation:iconPop .5s .1s var(--ease-spring) both;
-}
-
-/* button ripple-ish tap feedback already handled via transform in components.css */
-
-/* image / icon micro interaction on card hover already in components.css (.card:hover .card-icon) */
-
-
-/* Cactus image loading and gentle polish */
+:root{--motion-fast:200ms;--motion-state:380ms;--motion-reveal:560ms;--motion-ease:cubic-bezier(.22,1,.36,1)}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeHeader{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroImageIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes cactusSway{0%,100%{transform:rotate(-7deg) translateY(1px)}50%{transform:rotate(7deg) translateY(-3px)}}
 @keyframes cactusGlow{0%,100%{opacity:.45;transform:scale(.86)}50%{opacity:.9;transform:scale(1.1)}}
 @keyframes sparkleDrift{0%,100%{opacity:.25;transform:translate(0,2px) scale(.7)}50%{opacity:1;transform:translate(3px,-4px) scale(1)}}
-@keyframes imageSettle{0%{transform:scale(1.035)}100%{transform:scale(1)}}
-.cactus-loader{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(circle,rgba(217,199,154,.22),transparent 68%);opacity:1;transition:opacity .32s ease,transform .32s ease;}
-.cactus-loader::before{content:"";position:absolute;width:58%;aspect-ratio:1;border-radius:50%;background:rgba(185,151,92,.12);animation:cactusGlow 1.5s ease-in-out infinite;}
-.loader-cactus{position:relative;z-index:1;font-size:clamp(22px,5vw,34px);line-height:1;filter:drop-shadow(0 4px 5px rgba(20,17,13,.14));animation:cactusSway 1.25s ease-in-out infinite;}
-.loader-sparkle{position:absolute;z-index:2;top:25%;right:28%;font-style:normal;font-size:12px;color:var(--rose);animation:sparkleDrift 1.5s ease-in-out infinite;}
-.image-stage.is-loaded .cactus-loader{opacity:0;transform:scale(.9);}
-.image-stage.is-failed .cactus-loader::after{content:"Imagen no disponible";position:absolute;top:72%;font:500 10px 'Poppins',sans-serif;color:var(--ink-soft);}
-.logo-image-stage .cactus-loader{border-radius:50%;}
-.logo-loader .loader-cactus{font-size:25px;}
-.logo-loader .loader-sparkle{top:12%;right:7%;font-size:9px;}
-.card:hover .product-image-stage.is-loaded .product-photo{transform:scale(1.035);}
-.card:hover .card-icon{transform:translateY(-2px) scale(1.04);}
-.card{transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease;}
-.card:hover{border-color:rgba(185,151,92,.28);}
-.card.reveal:nth-child(n+7){animation-delay:.12s;}
-.modal-overlay.open .modal-product-stage.is-loaded .modal-product-photo{animation:imageSettle .45s ease both;}
-@media(prefers-reduced-motion:reduce){.cactus-loader::before,.loader-cactus,.loader-sparkle{animation:none!important}.card:hover .product-image-stage.is-loaded .product-photo{transform:none}}
+@keyframes iconPop{0%{transform:scale(.65)}62%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes countPop{0%{transform:translateY(7px);opacity:.45}65%{transform:translateY(-2px)}100%{transform:translateY(0);opacity:1}}
+@keyframes cartBump{0%,100%{transform:scale(1)}45%{transform:scale(1.24)}70%{transform:scale(.96)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes confettiFall{0%{opacity:0;transform:translateY(-8px) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translateY(var(--confetti-fall)) rotate(var(--confetti-spin))}}
+@keyframes glowSweep{0%{opacity:0;transform:translateX(-110%)}20%{opacity:1}100%{opacity:0;transform:translateX(110%)}}
+@keyframes shimmerSweep{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes waRing{0%,100%{opacity:0;transform:scale(.84)}20%{opacity:.55}70%{opacity:0;transform:scale(1.22)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes drawerIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bottomSheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+header.site{animation:fadeHeader 400ms var(--motion-ease) both}
+header.site{transition:opacity var(--motion-fast) var(--motion-ease),transform var(--motion-fast) var(--motion-ease)}
+.hero h1,.hero .lede,.hero .hero-ctas,.hero .hero-trust,.hero .hero-stats,.hero .eyebrow{opacity:0;animation:fadeSlideUp 560ms var(--motion-ease) both}
+.hero .eyebrow{animation-delay:0ms}.hero h1{animation-delay:80ms}.hero .lede{animation-delay:160ms}.hero .hero-ctas{animation-delay:240ms}.hero .hero-trust{animation-delay:300ms}.hero .hero-stats{animation-delay:360ms}
+.hero-photo-frame{opacity:0;animation:heroImageIn 700ms var(--motion-ease) 100ms both}
+.hero-note{animation:softFloat 5s ease-in-out infinite}
+.nav-links a::after{width:100%;height:1.5px;transform:scaleX(0);transform-origin:left center;transition:transform var(--motion-fast) var(--motion-ease)}
+.nav-links a:hover::after,.nav-links a.is-active::after{transform:scaleX(1)}
+.nav-links a:focus-visible,.btn:focus-visible,.cart-trigger:focus-visible,.mobile-bag-bar:focus-visible,.fab-wa:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.beauty-marquee{overflow:hidden;background:var(--ink);color:var(--sand);padding:10px 0;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.beauty-marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.beauty-marquee-track span{display:flex;align-items:center;gap:20px;padding-right:20px;white-space:nowrap}
+.beauty-marquee i{font-style:normal;color:#d4af37}
+.beauty-marquee:hover .beauty-marquee-track{animation-play-state:paused}
+.card{isolation:isolate;transition:transform 220ms var(--motion-ease)}
+.card::after{content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;box-shadow:0 18px 40px -18px rgba(32,30,25,.32);opacity:0;transform:translateY(5px);transition:opacity 220ms var(--motion-ease),transform 220ms var(--motion-ease);pointer-events:none}
+.card>*{position:relative;z-index:1}
+.card:hover{transform:translateY(-4px)}
+.card:hover::after{opacity:1;transform:translateY(0)}
+.card-photo-button .product-photo{transition:transform 260ms var(--motion-ease),opacity 220ms var(--motion-ease)}
+.card:hover .product-photo{transform:scale(1.04)}
+.chip,.pagination button,.btn,.filter-toggle,.cart-item-controls button,.modal-close,.cart-trigger{transition-property:transform,opacity;transition-duration:var(--motion-fast);transition-timing-function:var(--motion-ease)}
+.search-box,.price-main{transition:none}
+.card.reveal{opacity:0;animation:fadeSlideUp 520ms var(--motion-ease) var(--stagger-delay,0ms) both}
+.card-icon.pop{animation:iconPop 400ms var(--motion-ease) both}
+.skeleton-block{position:relative;overflow:hidden;background:var(--sand);animation:none}
+.skeleton-block::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,var(--sand-deep) 48%,transparent 76%);transform:translateX(-110%);animation:shimmerSweep 1.5s linear infinite}
+.tone-swatch{position:relative;transition:transform 180ms var(--motion-ease)}
+.tone-swatch::after{content:"";position:absolute;inset:-4px;border:1px solid var(--green);border-radius:50%;opacity:0;transform:scale(.76);transition:opacity 180ms var(--motion-ease),transform 180ms var(--motion-ease)}
+.tone-swatch.active{transform:scale(1.12)}
+.tone-swatch.active::after{opacity:1;transform:scale(1)}
+.tone-current{transition:opacity 110ms linear,transform 180ms var(--motion-ease)}
+.tone-current.changing{opacity:0;transform:translateY(2px)}
+.card-actions button{transition-property:transform,opacity;transition-duration:180ms;transition-timing-function:var(--motion-ease)}
+.card-actions .cart-add-btn{transition:transform 180ms var(--motion-ease),opacity 180ms var(--motion-ease)}
+.card-actions .cart-add-btn:active{transform:scale(.96)}
+.cart-trigger svg{transform-origin:center;will-change:transform}
+.cart-trigger.is-bumping svg{animation:cartBump 300ms var(--motion-ease)}
+.cart-count.count-pop{animation:countPop 260ms var(--motion-ease)}
+.modal-overlay{opacity:0;transition:opacity 320ms var(--motion-ease)}
+.modal-overlay.open{opacity:1}
+.modal-overlay.open .modal,.modal-overlay.open .bouquet-modal{animation:scaleIn 380ms var(--motion-ease) both}
+.cart-overlay{justify-content:flex-end;padding:0}
+.cart-overlay.open .cart-modal{animation:drawerIn 360ms var(--motion-ease) both}
+.cart-modal{height:100dvh;max-height:100dvh;width:min(560px,100vw);border-radius:22px 0 0 22px;overflow-y:auto;overscroll-behavior:contain}
+.cart-item{transition:opacity 220ms var(--motion-ease),transform 220ms var(--motion-ease)}
+.cart-item.is-removing{opacity:0;transform:translateX(20px) scaleY(.92);transform-origin:top;pointer-events:none}
+.progress-track{position:relative;overflow:visible}
+.progress-track>span:first-child{transition:width 420ms var(--motion-ease)}
+.progress-track.celebrate::after{content:"";position:absolute;z-index:1;inset:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:glowSweep 560ms var(--motion-ease) both;pointer-events:none}
+.wholesale-confetti{position:absolute;z-index:3;top:-2px;left:var(--confetti-x);width:5px;height:7px;border-radius:2px;background:var(--confetti-color);opacity:0;pointer-events:none}
+.progress-track.celebrate .wholesale-confetti{animation:confettiFall 900ms var(--motion-ease) var(--confetti-delay) both}
+.cart-modal.wholesale-unlocked .cart-unit-price,.cart-modal.wholesale-unlocked .cart-line-subtotal,.cart-modal.wholesale-unlocked #cartTotal{animation:countPop 320ms var(--motion-ease)}
+.wholesale-progress-card p{transition:opacity 220ms var(--motion-ease)}
+.bouquet-card,.seasonal-banner,.community-grid,.process-grid .info-card,.purchase-card,.delivery-card,.store-grid,.section-head{transition:opacity 560ms var(--motion-ease),transform 560ms var(--motion-ease)}
+.bouquet-card,.process-grid .info-card,.purchase-card,.delivery-card{transition-delay:var(--stagger-delay,0ms)}
+.js .bouquet-card,.js .seasonal-banner,.js .community-grid,.js .process-grid .info-card,.js .purchase-card,.js .delivery-card,.js .store-grid,.js .section-head{opacity:0;transform:translateY(14px)}
+.js .motion-visible{opacity:1;transform:translateY(0)}
+.bouquet-product-list li{opacity:0;transform:translateY(8px);animation:fadeSlideUp 360ms var(--motion-ease) var(--stagger-delay,0ms) both}
+.fab-wa{opacity:0;transform:translateY(8px);pointer-events:none;animation:none;transition:opacity 260ms var(--motion-ease),transform 260ms var(--motion-ease)}
+body.after-hero .fab-wa{opacity:1;transform:translateY(0);pointer-events:auto}
+.fab-wa::after{content:"";position:absolute;inset:-4px;border:1px solid rgba(73,99,79,.45);border-radius:50%;opacity:0;pointer-events:none}
+body.after-hero .fab-wa::after{animation:waRing 9s ease-out 1.5s infinite}
+.mobile-bag-bar{opacity:0;transform:translateY(100%);pointer-events:none;transition:opacity 260ms var(--motion-ease),transform 320ms var(--motion-ease)}
+@media(max-width:720px){.cart-overlay{align-items:flex-end;justify-content:center}.cart-overlay.open .cart-modal{animation:bottomSheetIn 360ms var(--motion-ease) both}.cart-modal{width:100vw;height:auto;max-height:92dvh;border-radius:22px 22px 0 0}.mobile-bag-bar{display:flex}.mobile-bag-bar.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}body.after-hero .mobile-bag-bar,.has-cart-items .mobile-bag-bar{opacity:1;transform:translateY(0);pointer-events:auto}.fab-wa{right:16px;bottom:calc(70px + env(safe-area-inset-bottom))}}
+.delivery-card>span,.delivery-card h3,.pay-item{transition:transform 180ms var(--motion-ease)}
+.delivery-card:hover>span,.delivery-card:hover h3,.pay-item:hover{transform:translateY(-2px)}
+.brand-strip .track{animation-duration:44s}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}header.site,.hero h1,.hero .lede,.hero .hero-ctas,.hero .hero-trust,.hero .hero-stats,.hero .eyebrow,.hero-photo-frame{opacity:1;transform:none;animation:none}.hero-note,.beauty-marquee-track,.brand-strip .track,.fab-wa,.fab-wa::after,.skeleton-block::after{animation:none!important}.js .bouquet-card,.js .seasonal-banner,.js .community-grid,.js .process-grid .info-card,.js .purchase-card,.js .delivery-card,.js .store-grid,.js .section-head{opacity:1;transform:none}.bouquet-product-list li{opacity:1;transform:none;animation:none}.card.reveal{opacity:1;transform:none;animation:none}.mobile-bag-bar{transform:translateY(0)}}
+
+@keyframes imageSettle{from{transform:scale(1.035)}to{transform:scale(1)}}
+.cactus-loader{position:absolute;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(circle,rgba(217,199,154,.22),transparent 68%);opacity:1;transition:opacity 320ms var(--motion-ease),transform 320ms var(--motion-ease)}
+.cactus-loader::before{content:"";position:absolute;width:58%;aspect-ratio:1;border-radius:50%;background:rgba(185,151,92,.12);animation:cactusGlow 1.5s ease-in-out infinite}
+.loader-cactus{position:relative;z-index:1;font-size:clamp(22px,5vw,34px);line-height:1;animation:cactusSway 1.25s ease-in-out infinite}
+.loader-sparkle{position:absolute;z-index:2;top:25%;right:28%;font-style:normal;font-size:12px;color:var(--rose);animation:sparkleDrift 1.5s ease-in-out infinite}
+.image-stage.is-loaded .cactus-loader{opacity:0;transform:scale(.9)}
+.image-stage.is-failed .cactus-loader::after{content:"Imagen no disponible";position:absolute;top:72%;font:500 10px 'DM Sans',sans-serif;color:var(--ink-soft)}
+.logo-image-stage .cactus-loader{border-radius:50%}
+.logo-loader .loader-cactus{font-size:25px}
+.logo-loader .loader-sparkle{top:12%;right:7%;font-size:9px}
+.modal-overlay.open .modal-icon{animation:iconPop 400ms var(--motion-ease) 100ms both}
+.modal-overlay.open .modal-product-stage.is-loaded .modal-product-photo{animation:imageSettle 450ms var(--motion-ease) both}\n
